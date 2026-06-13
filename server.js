@@ -1,7 +1,6 @@
 const express = require("express");
 const multer = require("multer");
 const cors = require("cors");
-const path = require("path");
 const fs = require("fs");
 
 const app = express();
@@ -14,7 +13,7 @@ if (!fs.existsSync("uploads")) {
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, "uploads/");
+    cb(null, "uploads");
   },
   filename: (req, file, cb) => {
     cb(
@@ -30,16 +29,21 @@ app.post(
   "/upload",
   upload.single("file"),
   (req, res) => {
+    console.log("Received:", req.file.filename);
+
     res.json({
       success: true,
-      filename: req.file.filename
+      file: req.file.filename
     });
   }
 );
 
-app.listen(
-  process.env.PORT || 3000,
-  () => {
-    console.log("Server running");
-  }
-);
+app.get("/", (req, res) => {
+  res.send("Upload server running");
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on ${PORT}`);
+});
