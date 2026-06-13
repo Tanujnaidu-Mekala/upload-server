@@ -5,7 +5,9 @@ const fs = require("fs");
 
 const app = express();
 
+
 app.use(cors());
+app.use("/files", express.static("uploads"));
 
 if (!fs.existsSync("uploads")) {
   fs.mkdirSync("uploads");
